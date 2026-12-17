@@ -1,6 +1,6 @@
 class Solution:
     def isPerfectSquare(self, num: int) -> bool:
-        l,r=0,num
+        l,r=0,num//2+1
         while l<=r:
             mid=(l+r)//2
             if mid*mid==num:
