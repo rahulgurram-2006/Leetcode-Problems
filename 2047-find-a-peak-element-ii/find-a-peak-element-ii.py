@@ -1,27 +1,24 @@
 class Solution:
     def findPeakGrid(self, mat: List[List[int]]) -> List[int]:
         m, n = len(mat), len(mat[0])
+        l, r = 0, n - 1
 
-        row_max = set()
-        col_max = set()
+        while l <= r:
+            mid = (l + r) // 2
 
-        # Find maximum position in every row
-        for i in range(m):
-            j = mat[i].index(max(mat[i]))
-            row_max.add((i, j))
-
-        # Find maximum position in every column
-        for j in range(n):
             max_row = 0
             for i in range(m):
-                if mat[i][j] > mat[max_row][j]:
+                if mat[i][mid] > mat[max_row][mid]:
                     max_row = i
-            col_max.add((max_row, j))
 
-        # Find intersection
-        common = row_max & col_max
+            left = mat[max_row][mid - 1] if mid > 0 else -1
+            right = mat[max_row][mid + 1] if mid < n - 1 else -1
 
-        if common:
-            return list(common.pop())
+            if mat[max_row][mid] > left and mat[max_row][mid] > right:
+                return [max_row, mid]
 
-        return []
+            elif left > mat[max_row][mid]:
+                r = mid - 1
+
+            else:
+                l = mid + 1
