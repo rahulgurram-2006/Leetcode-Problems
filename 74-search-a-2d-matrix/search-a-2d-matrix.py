@@ -6,11 +6,10 @@ class Solution:
         r=(m*n)-1
         while l<=r:
             mid=(l+r)//2
-            a=matrix[mid//n][mid%n]
-            if a==target:
+            if matrix[(l+r)//2//len(matrix[0])][(l+r)//2%len(matrix[0])]==target:
                 return True
-            if a<target:
-                l=mid+1
+            if matrix[(l+r)//2//len(matrix[0])][(l+r)//2%len(matrix[0])]<target:
+                l=(l+r)//2+1
             else:
-                r=mid-1
+                r=(l+r)//2-1
         return False
