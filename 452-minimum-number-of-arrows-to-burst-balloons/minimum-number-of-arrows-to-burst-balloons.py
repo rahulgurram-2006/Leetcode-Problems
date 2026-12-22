@@ -7,4 +7,6 @@ class Solution:
             if points[i][0] > ap:
                 a += 1
                 ap = points[i][1]
+            else:
+                ap = min(ap, points[i][1])
         return a
