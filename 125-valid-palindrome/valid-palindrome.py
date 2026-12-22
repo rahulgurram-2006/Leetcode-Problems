@@ -1,12 +1,14 @@
 class Solution:
     def isPalindrome(self, s: str) -> bool:
-        li = []
-        for i in s:
-            if i.isalnum():
-                li.append(i.lower())
-        l, r = 0, len(li)-1
+        l, r = 0, len(s)-1
         while l < r:
-            if li[l] != li[r]:
+            if (not s[l].isalnum()) or s[l] == ' ':
+                l += 1
+                continue
+            if (not s[r].isalnum()) or s[r] == ' ':
+                r -= 1
+                continue
+            if s[l].lower() != s[r].lower():
                 return False
             l += 1
             r -= 1
