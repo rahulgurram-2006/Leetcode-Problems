@@ -1,8 +1,12 @@
 class Solution:
     def findMaxK(self, nums: list[int]) -> int:
-        feq = Counter(nums)
-        maxi = -1
-        for i in range(len(nums)-1,-1,-1):
-            if -(nums[i]) in feq:
-                maxi = max(maxi, nums[i])
-        return maxi
+        nums.sort()
+        l, r = 0, len(nums) - 1
+        while l < r:
+            if (-nums[l]) == nums[r]:
+                return nums[r]
+            if -(nums[l]) < nums[r]:
+                r -= 1
+            else:
+                l += 1
+        return -1
