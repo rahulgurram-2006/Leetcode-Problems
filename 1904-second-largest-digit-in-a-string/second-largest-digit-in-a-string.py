@@ -1,11 +1,12 @@
 class Solution:
     def secondHighest(self, s: str) -> int:
-        Fm = []
+        Fm = -1
+        Sm = -1
         for i in s :
             if i.isdigit() :
-                Fm.append(int(i))
-        Fm = list(set(Fm))
-        Fm.sort()
-        if len(Fm) >= 2 :
-            return Fm[-2]
-        return -1
+                if int(i) > Fm :
+                    Sm = Fm
+                    Fm = int(i)
+                elif int(i) < Fm and int(i) > Sm :
+                    Sm = int(i)
+        return Sm
